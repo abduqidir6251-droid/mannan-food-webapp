@@ -7,7 +7,7 @@
   const state = {
     restaurant: {
       name: "MANNAN FOOD",
-      work_hours: "09:00 - 23:00",
+      work_hours: "10:00 - 15:00",
       delivery_fee: 15000,
     },
     includedSides: [],
@@ -54,33 +54,18 @@
     }
   }
 
-  function applyTelegramTheme() {
-    if (!tg) return;
-    const root = document.documentElement;
-    const scheme = tg.colorScheme === "dark" ? "dark" : "light";
-    root.setAttribute("data-theme", scheme);
-
-    const tp = tg.themeParams || {};
-    if (scheme === "dark" && tp.bg_color) {
-      root.style.setProperty("--bg", tp.bg_color);
-    }
-    if (scheme === "dark" && tp.secondary_bg_color) {
-      root.style.setProperty("--card", tp.secondary_bg_color);
-    }
-    if (tp.text_color) {
-      root.style.setProperty("--text", tp.text_color);
-    }
-    if (tp.hint_color) {
-      root.style.setProperty("--muted", tp.hint_color);
-    }
-  }
-
   function initTelegram() {
     if (!tg) return;
     tg.ready();
     tg.expand();
-    applyTelegramTheme();
-    tg.onEvent("themeChanged", applyTelegramTheme);
+    // Force crisp day-only theme colors even when Telegram client is in dark mode
+    document.documentElement.setAttribute("data-theme", "light");
+    try {
+      if (typeof tg.setHeaderColor === "function") tg.setHeaderColor("#008a00");
+      if (typeof tg.setBackgroundColor === "function") tg.setBackgroundColor("#ffffff");
+    } catch (_) {
+      // Ignore if older Telegram WebApp version
+    }
 
     if (tg.BackButton) {
       tg.BackButton.onClick(() => {
@@ -169,7 +154,7 @@
 
   function renderTabs() {
     els.categoryTabs.innerHTML = "";
-    const tabs = [{ id: "all", name: "✨ Barchasi" }, ...state.categories];
+    const tabs = [{ id: "all", name: "Barchasi" }, ...state.categories];
 
     for (const cat of tabs) {
       const btn = document.createElement("button");
@@ -186,33 +171,9 @@
     }
   }
 
-  function createDishMedia(item) {
-    const media = document.createElement("div");
-    media.className = "dish-media";
-
-    const fallbackEmoji = document.createElement("span");
-    fallbackEmoji.className = "dish-emoji";
-    fallbackEmoji.textContent = item.emoji || "🍽️";
-
-    if (item.image) {
-      const img = document.createElement("img");
-      img.src = `img/${item.image}`;
-      img.alt = item.name;
-      img.loading = "lazy";
-      img.addEventListener("error", () => {
-        media.innerHTML = "";
-        media.appendChild(fallbackEmoji);
-      });
-      media.appendChild(img);
-    } else {
-      media.appendChild(fallbackEmoji);
-    }
-    return media;
-  }
-
-  function createStepper(itemId, qty) {
+  function createStepper(itemId, qty, extraClass) {
     const stepper = document.createElement("div");
-    stepper.className = "qty-stepper";
+    stepper.className = extraClass || "qty-stepper";
 
     const decBtn = document.createElement("button");
     decBtn.type = "button";
@@ -237,54 +198,66 @@
     return stepper;
   }
 
-  function createDishCard(item) {
-    const card = document.createElement("article");
-    card.className = "dish-card";
+  function createDishTile(item) {
+    const tile = document.createElement("article");
+    tile.className = "dish-tile";
 
-    const media = createDishMedia(item);
+    const media = document.createElement("div");
+    media.className = "dish-media";
 
-    const body = document.createElement("div");
-    body.className = "dish-body";
+    const fallbackEmoji = document.createElement("span");
+    fallbackEmoji.className = "dish-emoji";
+    fallbackEmoji.textContent = item.emoji || "🍽️";
 
-    const title = document.createElement("h3");
-    title.className = "dish-name";
-    title.textContent = item.name;
-
-    const desc = document.createElement("p");
-    desc.className = "dish-desc";
-    desc.textContent = item.desc || "";
-
-    body.append(title, desc);
-
-    if (item.includes_sides) {
-      const sidesTag = document.createElement("span");
-      sidesTag.className = "dish-sides-tag";
-      sidesTag.textContent = "🎁 + Non, Choy, Salat";
-      body.appendChild(sidesTag);
+    if (item.image) {
+      const img = document.createElement("img");
+      img.src = `img/${item.image}`;
+      img.alt = item.name;
+      img.loading = "lazy";
+      img.addEventListener("error", () => {
+        img.remove();
+        media.prepend(fallbackEmoji);
+      });
+      media.appendChild(img);
+    } else {
+      media.appendChild(fallbackEmoji);
     }
 
-    const footer = document.createElement("div");
-    footer.className = "dish-footer";
+    const qty = state.cart.get(item.id) || 0;
+    if (qty > 0) {
+      media.appendChild(createStepper(item.id, qty, "tile-stepper"));
+    } else {
+      const addBtn = document.createElement("button");
+      addBtn.type = "button";
+      addBtn.className = "tile-add-btn";
+      addBtn.textContent = "+";
+      addBtn.setAttribute("aria-label", `${item.name} qo'shish`);
+      addBtn.addEventListener("click", () => updateQty(item.id, 1));
+      media.appendChild(addBtn);
+    }
+
+    const info = document.createElement("div");
+    info.className = "dish-info";
 
     const price = document.createElement("span");
     price.className = "dish-price";
     price.textContent = formatSum(item.price);
 
-    const qty = state.cart.get(item.id) || 0;
-    if (qty > 0) {
-      footer.append(price, createStepper(item.id, qty));
-    } else {
-      const addBtn = document.createElement("button");
-      addBtn.type = "button";
-      addBtn.className = "add-btn";
-      addBtn.textContent = "+ Qo'shish";
-      addBtn.addEventListener("click", () => updateQty(item.id, 1));
-      footer.append(price, addBtn);
+    const title = document.createElement("h3");
+    title.className = "dish-name";
+    title.textContent = item.name;
+
+    info.append(price, title);
+
+    if (item.includes_sides) {
+      const sidesTag = document.createElement("span");
+      sidesTag.className = "dish-sides-tag";
+      sidesTag.textContent = "+ Non, Choy, Salat";
+      info.appendChild(sidesTag);
     }
 
-    body.appendChild(footer);
-    card.append(media, body);
-    return card;
+    tile.append(media, info);
+    return tile;
   }
 
   function renderMenu() {
@@ -294,19 +267,20 @@
       if (state.activeCategoryId !== "all" && state.activeCategoryId !== cat.id) {
         continue;
       }
-
       if (!cat.items || cat.items.length === 0) continue;
 
-      if (state.activeCategoryId === "all") {
-        const heading = document.createElement("h2");
-        heading.className = "menu-section-title";
-        heading.textContent = cat.name;
-        els.menuList.appendChild(heading);
-      }
+      const heading = document.createElement("h2");
+      heading.className = "menu-section-title";
+      heading.textContent = cat.name;
+      els.menuList.appendChild(heading);
+
+      const grid = document.createElement("div");
+      grid.className = "menu-grid";
 
       for (const item of cat.items) {
-        els.menuList.appendChild(createDishCard(item));
+        grid.appendChild(createDishTile(item));
       }
+      els.menuList.appendChild(grid);
     }
   }
 
@@ -365,7 +339,7 @@
         price.textContent = `${formatSum(item.price)} × ${qty} = ${formatSum(item.price * qty)}`;
 
         info.append(name, price);
-        row.append(info, createStepper(id, qty));
+        row.append(info, createStepper(id, qty, "qty-stepper"));
         els.cartItems.appendChild(row);
       }
     }

@@ -1,7 +1,7 @@
 {
   "restaurant": {
     "name": "MANNAN FOOD",
-    "work_hours": "09:00 - 23:00",
+    "work_hours": "10:00 - 15:00",
     "delivery_fee": 15000
   },
   "included_sides": [
@@ -29,7 +29,7 @@
         {
           "id": "osh_toshkent",
           "name": "Osh (Toshkent)",
-          "price": 38000,
+          "price": 35000,
           "desc": "Toshkentcha palov: mol go'shti, sariq sabzi, no'xat va sarimsoq bilan.",
           "emoji": "🍛",
           "image": "osh.png",
@@ -38,7 +38,7 @@
         {
           "id": "bifshteks",
           "name": "Bifshteks",
-          "price": 42000,
+          "price": 35000,
           "desc": "Tuxumli bifshteks, kartoshka pyuresi, guruch, grechka va maxsus sous.",
           "emoji": "🍳",
           "image": "bifshteks.png",
@@ -56,7 +56,7 @@
         {
           "id": "golubsi",
           "name": "Golubsi (do'lma)",
-          "price": 38000,
+          "price": 35000,
           "desc": "Qiyma to'ldirilgan bulg'or qalampiri, kartoshka va issiq qayla.",
           "emoji": "🫑",
           "image": "golubsi.png",
@@ -65,7 +65,7 @@
         {
           "id": "lula_kabob",
           "name": "Lula kabob",
-          "price": 44000,
+          "price": 35000,
           "desc": "2 dona sersuv lula kabob, guruch, piyoz va ko'katlar bilan.",
           "emoji": "🍢",
           "image": "lula_kabob.png",
@@ -74,7 +74,7 @@
         {
           "id": "qovurma_lagmon",
           "name": "Qovurma lag'mon",
-          "price": 40000,
+          "price": 35000,
           "desc": "Qovurilgan cho'zma lag'mon, mol go'shti, bulg'or qalampiri va tuxum.",
           "emoji": "🍜",
           "image": "qovurma_lagmon.png",
@@ -83,7 +83,7 @@
         {
           "id": "tovuq_dimlama",
           "name": "Tovuq dimlama",
-          "price": 38000,
+          "price": 35000,
           "desc": "Ziravorlarda dimlangan tovuq go'shti va butun kartoshka.",
           "emoji": "🍗",
           "image": "tovuq_dimlama.png",
