@@ -4,178 +4,123 @@
     "work_hours": "09:00 - 23:00",
     "delivery_fee": 15000
   },
+  "included_sides": [
+    {
+      "name": "Non",
+      "emoji": "🫓",
+      "image": "non.png"
+    },
+    {
+      "name": "Choy",
+      "emoji": "🍵",
+      "image": "choy.png"
+    },
+    {
+      "name": "Salat",
+      "emoji": "🥗",
+      "image": "salat.png"
+    }
+  ],
   "categories": [
     {
       "id": "cat_0",
-      "name": "🍲 Issiq taomlar",
+      "name": "🍽️ Asosiy taomlar",
       "items": [
         {
-          "id": "osh_toyk",
-          "name": "To'y oshi (1 porsiya)",
+          "id": "osh_toshkent",
+          "name": "Osh (Toshkent)",
           "price": 38000,
-          "desc": "Lazer guruch, mol go'shti, sariq sabzi, no'xat va mayiz bilan.",
+          "desc": "Toshkentcha palov: mol go'shti, sariq sabzi, no'xat va sarimsoq bilan.",
           "emoji": "🍛",
-          "image": "osh_toyk.jpg"
+          "image": "osh.png",
+          "includes_sides": true
         },
         {
-          "id": "qozon_kabob",
-          "name": "Qozon kabob",
-          "price": 55000,
-          "desc": "Yumshoq qovurilgan qo'y go'shti va qizartirilgan kartoshka.",
-          "emoji": "🥩",
-          "image": "qozon_kabob.jpg"
+          "id": "bifshteks",
+          "name": "Bifshteks",
+          "price": 42000,
+          "desc": "Tuxumli bifshteks, kartoshka pyuresi, guruch, grechka va maxsus sous.",
+          "emoji": "🍳",
+          "image": "bifshteks.png",
+          "includes_sides": true
         },
         {
-          "id": "manti_5",
-          "name": "Manti (5 dona)",
+          "id": "flotcha_makaron",
+          "name": "Flotcha makaron",
           "price": 35000,
-          "desc": "Qo'lda tugilgan, maydalangan mol go'shti va piyozli manti.",
-          "emoji": "🥟",
-          "image": "manti_5.jpg"
+          "desc": "Mol go'shti qiymasi va sabzavotli sous bilan qovurilgan makaron.",
+          "emoji": "🍝",
+          "image": "flotcha_makaron.png",
+          "includes_sides": true
         },
         {
-          "id": "mastava",
-          "name": "Mastava",
-          "price": 26000,
-          "desc": "Guruch, sabzavotlar va suzma bilan tortiladigan issiq sho'rva.",
-          "emoji": "🍲",
-          "image": "mastava.jpg"
+          "id": "golubsi",
+          "name": "Golubsi (do'lma)",
+          "price": 38000,
+          "desc": "Qiyma to'ldirilgan bulg'or qalampiri, kartoshka va issiq qayla.",
+          "emoji": "🫑",
+          "image": "golubsi.png",
+          "includes_sides": true
         },
         {
-          "id": "lagmon",
-          "name": "Uyg'ur lag'mon",
-          "price": 34000,
-          "desc": "Qo'lda cho'zilgan xamir, mol go'shti va yangi sabzavotli qayla.",
+          "id": "lula_kabob",
+          "name": "Lula kabob",
+          "price": 44000,
+          "desc": "2 dona sersuv lula kabob, guruch, piyoz va ko'katlar bilan.",
+          "emoji": "🍢",
+          "image": "lula_kabob.png",
+          "includes_sides": true
+        },
+        {
+          "id": "qovurma_lagmon",
+          "name": "Qovurma lag'mon",
+          "price": 40000,
+          "desc": "Qovurilgan cho'zma lag'mon, mol go'shti, bulg'or qalampiri va tuxum.",
           "emoji": "🍜",
-          "image": "lagmon.jpg"
+          "image": "qovurma_lagmon.png",
+          "includes_sides": true
+        },
+        {
+          "id": "tovuq_dimlama",
+          "name": "Tovuq dimlama",
+          "price": 38000,
+          "desc": "Ziravorlarda dimlangan tovuq go'shti va butun kartoshka.",
+          "emoji": "🍗",
+          "image": "tovuq_dimlama.png",
+          "includes_sides": true
         }
       ]
     },
     {
       "id": "cat_1",
-      "name": "🍢 Kaboblar",
+      "name": "🥗 Qo'shimcha (ixtiyoriy)",
       "items": [
         {
-          "id": "shashlik_qiyma",
-          "name": "Qiyma shashlik",
-          "price": 22000,
-          "desc": "Ko'mirda pishirilgan sersuv mol go'shti qiymasi, piyoz bilan.",
-          "emoji": "🍢",
-          "image": "shashlik_qiyma.jpg"
-        },
-        {
-          "id": "shashlik_kuskovoy",
-          "name": "Jaz shashlik (mol go'shti)",
-          "price": 28000,
-          "desc": "Marinadlangan mol go'shti bo'laklari, ko'mir ta'mida.",
-          "emoji": "🔥",
-          "image": "shashlik_kuskovoy.jpg"
-        },
-        {
-          "id": "tovuq_qanot",
-          "name": "Tovuq qanotcha kabob",
-          "price": 24000,
-          "desc": "Maxsus ziravorlarda pishirilgan qarsildoq tovuq qanotlari.",
-          "emoji": "🍗",
-          "image": "tovuq_qanot.jpg"
-        }
-      ]
-    },
-    {
-      "id": "cat_2",
-      "name": "🥐 Somsa va non",
-      "items": [
-        {
-          "id": "somsa_gosht",
-          "name": "Tandir somsa (go'shtli)",
-          "price": 12000,
-          "desc": "Tandirda pishirilgan qatlama xamir, to'g'ralgan go'sht va dumba.",
-          "emoji": "🥐",
-          "image": "somsa_gosht.jpg"
-        },
-        {
-          "id": "somsa_tovuq",
-          "name": "Somsa (tovuqli pishloqli)",
-          "price": 11000,
-          "desc": "Mayin tovuq go'shti va eritilgan pishloq solingan somsa.",
-          "emoji": "🥟",
-          "image": "somsa_tovuq.jpg"
-        },
-        {
-          "id": "non_patir",
-          "name": "Issiq patir non",
-          "price": 8000,
-          "desc": "Yangi yopilgan yumshoq o'zbek patiri.",
-          "emoji": "🫓",
-          "image": "non_patir.jpg"
-        }
-      ]
-    },
-    {
-      "id": "cat_3",
-      "name": "🥗 Salatlar",
-      "items": [
-        {
-          "id": "achichuk",
-          "name": "Achichuk salati",
-          "price": 14000,
-          "desc": "Yangi pomidor, piyoz va achchiq qalampir — osh uchun ideal.",
-          "emoji": "🍅",
-          "image": "achichuk.jpg"
-        },
-        {
-          "id": "sezar",
-          "name": "Sezar salati",
-          "price": 28000,
-          "desc": "Tovuq filesi, aysberg, qarsildoq suxarik va parmezan sousi.",
-          "emoji": "🥗",
-          "image": "sezar.jpg"
-        },
-        {
-          "id": "suzma",
-          "name": "Ko'katli suzma",
-          "price": 10000,
-          "desc": "Shivit va kashnich qo'shilgan quyuq tabiiy suzma.",
-          "emoji": "🥣",
-          "image": "suzma.jpg"
-        }
-      ]
-    },
-    {
-      "id": "cat_4",
-      "name": "🥤 Ichimliklar",
-      "items": [
-        {
-          "id": "choy_kok",
-          "name": "Ko'k choy (choynak)",
-          "price": 8000,
-          "desc": "Limonli yoki oddiy xushbo'y ko'k choy.",
-          "emoji": "🍵",
-          "image": "choy_kok.jpg"
-        },
-        {
-          "id": "kompot_1l",
-          "name": "Uy kompoti (1 L)",
-          "price": 18000,
-          "desc": "Quritilgan mevalardan tayyorlangan salqin ichimlik.",
-          "emoji": "🧃",
-          "image": "kompot_1l.jpg"
-        },
-        {
-          "id": "cola_1l",
-          "name": "Coca-Cola (1 L)",
-          "price": 16000,
-          "desc": "Muzdek gazlangan ichimlik.",
-          "emoji": "🥤",
-          "image": "cola_1l.jpg"
-        },
-        {
-          "id": "suv_05",
-          "name": "Gazsiz suv (0.5 L)",
+          "id": "extra_non",
+          "name": "Qo'shimcha non",
           "price": 5000,
-          "desc": "Toza ichimlik suvi.",
-          "emoji": "💧",
-          "image": "suv_05.jpg"
+          "desc": "Yangi yopilgan issiq patir non (qo'shimcha porsiya).",
+          "emoji": "🫓",
+          "image": "non.png",
+          "includes_sides": false
+        },
+        {
+          "id": "extra_choy",
+          "name": "Qo'shimcha choy",
+          "price": 5000,
+          "desc": "Issiq choy stakanida (qo'shimcha).",
+          "emoji": "🍵",
+          "image": "choy.png",
+          "includes_sides": false
+        },
+        {
+          "id": "extra_salat",
+          "name": "Qo'shimcha salat",
+          "price": 10000,
+          "desc": "Yangi pomidor, bodring va piyozli salat (qo'shimcha porsiya).",
+          "emoji": "🥗",
+          "image": "salat.png",
+          "includes_sides": false
         }
       ]
     }

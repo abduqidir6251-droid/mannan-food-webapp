@@ -12,29 +12,10 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- Green branded header matching Namuna/1.png -->
+    <!-- Green branded header matching Namuna/1.png + logo.png -->
     <header class="hero-header">
       <div class="brand-lockup" aria-label="MANNAN FOOD">
-        <svg class="brand-emblem" viewBox="0 0 120 82" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <!-- Chef hat + leaf + stylized M -->
-          <path d="M40 27C35 27 31 23 31 18C31 13.5 34.5 10 39 9.5C41.5 5 46.5 2.5 52 3C57.5 3.5 62 7 63.5 12C67.5 12.5 70.5 16 70.5 20C70.5 24 67.5 27 63.5 27" stroke="white" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M41 27L42 35C48 33 56 33 62 35L63.5 27" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <!-- Leaf -->
-          <path d="M62 35C69 22 82 17 95 16C92 29 82 38 68 38" stroke="white" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M64 36C74 30 84 24 92 18" stroke="white" stroke-width="2" stroke-linecap="round"/>
-          <!-- Stylized M -->
-          <path d="M23 50C17 44 22 35 29 37C35 39 36 52 32 67C30 74 23 76 19 72" stroke="white" stroke-width="2.8" stroke-linecap="round"/>
-          <path d="M35 45C42 40 48 56 54 68C60 56 64 41 72 41" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M72 41C74 53 75 66 80 71C85 76 92 73 91 66" stroke="white" stroke-width="2.8" stroke-linecap="round"/>
-          <path d="M48 60C54 67 60 67 66 56" stroke="white" stroke-width="2.4" stroke-linecap="round"/>
-        </svg>
-        <div class="brand-title" id="restaurantName">MANNAN</div>
-        <div class="brand-divider" aria-hidden="true">
-          <span class="divider-line"></span>
-          <span class="divider-diamond"></span>
-          <span class="divider-line"></span>
-        </div>
-        <div class="brand-subtitle">FOOD</div>
+        <img src="img/logo.png" alt="MANNAN FOOD" class="brand-logo" id="brandLogo" />
       </div>
     </header>
 
@@ -48,20 +29,17 @@
         <div class="delivery-pill" id="deliveryBadge">🚚 15 000 so'm</div>
       </section>
 
+      <!-- Mandatory included sides banner -->
+      <section class="included-banner" id="includedBanner" aria-label="Taomga qo'shib beriladi">
+        <div class="included-thumbs" id="includedThumbs"></div>
+        <div class="included-text">
+          <strong>Har bir taom bilan birga (majburiy):</strong>
+          <span>Non + Choy + Salat qo'shib beriladi</span>
+        </div>
+      </section>
+
       <!-- Category tabs -->
       <nav class="category-tabs" id="categoryTabs" aria-label="Taom kategoriyalari"></nav>
-
-      <!-- Search input -->
-      <div class="search-wrap">
-        <span class="search-icon" aria-hidden="true">🔍</span>
-        <input
-          type="search"
-          id="searchInput"
-          class="search-input"
-          placeholder="Taom qidirish..."
-          autocomplete="off"
-        />
-      </div>
 
       <!-- Menu items list -->
       <section class="menu-list" id="menuList" aria-live="polite"></section>
@@ -85,6 +63,10 @@
           <button type="button" class="text-btn danger" id="clearCartBtn">Tozalash</button>
           <button type="button" class="icon-close-btn" id="closeCartBtn" aria-label="Yopish">✕</button>
         </div>
+      </div>
+
+      <div class="cart-included-note" id="cartIncludedNote" hidden>
+        🎁 Asosiy taomlar bilan birga <strong>Non, Choy va Salat</strong> qo'shib beriladi.
       </div>
 
       <div class="cart-items" id="cartItems"></div>

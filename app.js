@@ -10,24 +10,25 @@
       work_hours: "09:00 - 23:00",
       delivery_fee: 15000,
     },
+    includedSides: [],
     categories: [],
     itemsById: new Map(),
     activeCategoryId: "all",
-    searchQuery: "",
     cart: new Map(), // item_id -> qty (1..20)
     isCartOpen: false,
   };
 
   const els = {
-    restaurantName: document.getElementById("restaurantName"),
     workHoursText: document.getElementById("workHoursText"),
     deliveryBadge: document.getElementById("deliveryBadge"),
+    includedBanner: document.getElementById("includedBanner"),
+    includedThumbs: document.getElementById("includedThumbs"),
     categoryTabs: document.getElementById("categoryTabs"),
-    searchInput: document.getElementById("searchInput"),
     menuList: document.getElementById("menuList"),
     openCartBtn: document.getElementById("openCartBtn"),
     cartBackdrop: document.getElementById("cartBackdrop"),
     cartSheet: document.getElementById("cartSheet"),
+    cartIncludedNote: document.getElementById("cartIncludedNote"),
     cartItems: document.getElementById("cartItems"),
     closeCartBtn: document.getElementById("closeCartBtn"),
     clearCartBtn: document.getElementById("clearCartBtn"),
@@ -112,27 +113,58 @@
   function computeTotals() {
     let count = 0;
     let subtotal = 0;
+    let hasMainWithSides = false;
+
     for (const [id, qty] of state.cart.entries()) {
       const item = state.itemsById.get(id);
       if (!item) continue;
       count += qty;
       subtotal += Number(item.price) * qty;
+      if (item.includes_sides) hasMainWithSides = true;
     }
+
     const deliveryFee = count > 0 ? Number(state.restaurant.delivery_fee || 0) : 0;
     return {
       count,
       subtotal,
       deliveryFee,
       total: subtotal + deliveryFee,
+      hasMainWithSides,
     };
   }
 
   function renderHeaderMeta() {
-    const fullName = state.restaurant.name || "MANNAN FOOD";
-    const firstWord = fullName.split(" ")[0] || "MANNAN";
-    els.restaurantName.textContent = firstWord;
     els.workHoursText.textContent = `Ish vaqti: ${state.restaurant.work_hours}`;
     els.deliveryBadge.textContent = `🚚 ${formatSum(state.restaurant.delivery_fee)}`;
+  }
+
+  function renderIncludedSidesBanner() {
+    const sides = state.includedSides;
+    if (!sides || sides.length === 0) {
+      els.includedBanner.hidden = true;
+      return;
+    }
+    els.includedBanner.hidden = false;
+    els.includedThumbs.innerHTML = "";
+
+    for (const side of sides) {
+      const badge = document.createElement("span");
+      badge.className = "included-thumb";
+      badge.title = side.name;
+
+      if (side.image) {
+        const img = document.createElement("img");
+        img.src = `img/${side.image}`;
+        img.alt = side.name;
+        img.addEventListener("error", () => {
+          badge.textContent = side.emoji || "🍽️";
+        });
+        badge.appendChild(img);
+      } else {
+        badge.textContent = side.emoji || "🍽️";
+      }
+      els.includedThumbs.appendChild(badge);
+    }
   }
 
   function renderTabs() {
@@ -222,6 +254,15 @@
     desc.className = "dish-desc";
     desc.textContent = item.desc || "";
 
+    body.append(title, desc);
+
+    if (item.includes_sides) {
+      const sidesTag = document.createElement("span");
+      sidesTag.className = "dish-sides-tag";
+      sidesTag.textContent = "🎁 + Non, Choy, Salat";
+      body.appendChild(sidesTag);
+    }
+
     const footer = document.createElement("div");
     footer.className = "dish-footer";
 
@@ -241,30 +282,20 @@
       footer.append(price, addBtn);
     }
 
-    body.append(title, desc, footer);
+    body.appendChild(footer);
     card.append(media, body);
     return card;
   }
 
   function renderMenu() {
     els.menuList.innerHTML = "";
-    const query = state.searchQuery.trim().toLowerCase();
-    let renderedCount = 0;
 
     for (const cat of state.categories) {
       if (state.activeCategoryId !== "all" && state.activeCategoryId !== cat.id) {
         continue;
       }
 
-      const matchingItems = cat.items.filter((item) => {
-        if (!query) return true;
-        return (
-          item.name.toLowerCase().includes(query) ||
-          (item.desc && item.desc.toLowerCase().includes(query))
-        );
-      });
-
-      if (matchingItems.length === 0) continue;
+      if (!cat.items || cat.items.length === 0) continue;
 
       if (state.activeCategoryId === "all") {
         const heading = document.createElement("h2");
@@ -273,17 +304,9 @@
         els.menuList.appendChild(heading);
       }
 
-      for (const item of matchingItems) {
+      for (const item of cat.items) {
         els.menuList.appendChild(createDishCard(item));
-        renderedCount += 1;
       }
-    }
-
-    if (renderedCount === 0) {
-      const empty = document.createElement("div");
-      empty.className = "empty-state";
-      empty.textContent = "So'rov bo'yicha taom topilmadi.";
-      els.menuList.appendChild(empty);
     }
   }
 
@@ -311,7 +334,9 @@
 
   function renderCartSheet() {
     els.cartItems.innerHTML = "";
-    const { count, subtotal, deliveryFee, total } = computeTotals();
+    const { count, subtotal, deliveryFee, total, hasMainWithSides } = computeTotals();
+
+    els.cartIncludedNote.hidden = !hasMainWithSides;
 
     if (count === 0) {
       const empty = document.createElement("div");
@@ -394,6 +419,7 @@
       if (data.restaurant) {
         state.restaurant = { ...state.restaurant, ...data.restaurant };
       }
+      state.includedSides = Array.isArray(data.included_sides) ? data.included_sides : [];
       state.categories = Array.isArray(data.categories) ? data.categories : [];
       state.itemsById.clear();
 
@@ -404,6 +430,7 @@
       }
 
       renderHeaderMeta();
+      renderIncludedSidesBanner();
       renderTabs();
       renderMenu();
       renderBottomBar();
@@ -413,11 +440,6 @@
       console.error("Failed to load menu.json:", err);
     }
   }
-
-  els.searchInput.addEventListener("input", (e) => {
-    state.searchQuery = e.target.value || "";
-    renderMenu();
-  });
 
   els.openCartBtn.addEventListener("click", openCart);
   els.closeCartBtn.addEventListener("click", closeCart);
